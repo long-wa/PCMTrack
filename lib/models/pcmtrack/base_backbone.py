@@ -129,13 +129,7 @@ class BaseBackbone(nn.Module):
                     self.add_module(layer_name, layer)
 
     def forward_features(self, z, x, ref_bbox_coord):
-        # print('=============')
-        # self.num += 1
-        # print(self.num)
-        # print(self.prompt_embeddings_state)
-        # print('=============')
-        # if self.num == 86:
-        #     print('ok')
+       
 
         B, H, W = x.shape[0], x.shape[2], x.shape[3]
 
