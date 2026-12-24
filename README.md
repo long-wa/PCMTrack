@@ -10,6 +10,18 @@ PCMTrack explores historical trajectories as an implicit auxiliary modality to c
 
 ⭐ If you find our work useful, please consider starring this repository!
 
+## 🏗️ Overall Framework
+
+PCMTrack explores historical trajectories as an implicit auxiliary modality complementary to RGB appearance. Through global–local prompt learning, PCMTrack integrates appearance-related and trajectory-derived motion cues to facilitate target representation and robust visual tracking.
+
+![Overall Framework of PCMTrack](assets/framework.png)
+
+## 🧩 TA-GLOCMF Module
+
+The proposed TA-GLOCMF module integrates optimal transport and GRU-based temporal modeling to establish associations between appearance-related and motion-related representations, thereby providing complementary guidance for target localization.
+
+![TA-GLOCMF Module](assets/Module.png)
+
 # PCMTrack
 
 PCMTrack builds on OSTrack. The figures below illustrate PCMTrack. The original paper and benchmark results refer to OSTrack.
