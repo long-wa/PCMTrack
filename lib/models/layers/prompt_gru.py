@@ -38,43 +38,4 @@ class PromptGRU(nn.Module):
         return temporal, refined
 
 
-if __name__ == '__main__':
-    import torch
 
-    torch.manual_seed(42)
-    batch_size, num_steps, tokens_per_step, embed_dim = 2, 5, 8, 768
-    num_tokens = num_steps * tokens_per_step
-    model = PromptGRU(num_steps, tokens_per_step, embed_dim)
-    prediction_head = nn.Linear(embed_dim, 4 * embed_dim)
-
-    global_prompt = torch.randn(batch_size, num_tokens, embed_dim)
-    local_prompt = torch.randn_like(global_prompt)
-    target = torch.randn(batch_size, 4, embed_dim)
-    print('全局提示', list(global_prompt.shape))
-    print('局部提示', list(local_prompt.shape))
-
-    # 直接查看 GRU 收到的编码结果和初始状态，避免重复执行编码。
-    def show_gru_inputs(module, inputs):
-        encoded, initial = inputs
-        print('编码后的局部提示', list(encoded.shape))
-        print('初始隐藏状态', list(initial.shape))
-        assert encoded.shape == (batch_size, num_steps, embed_dim)
-        assert initial.shape == (4, batch_size, embed_dim)
-
-    model.gru.register_forward_pre_hook(show_gru_inputs)
-    temporal, refined = model(global_prompt, local_prompt)
-    print('时序输出', list(temporal.shape))
-    print('细化后的局部提示', list(refined.shape))
-    assert temporal.shape == (batch_size, num_steps, embed_dim)
-    assert refined.shape == global_prompt.shape
-
-    # 与 PCMTrack 的融合和位置监督流程一致。
-    theta = 0.4
-    fused = (1 - theta) * global_prompt + theta * refined
-    position = prediction_head(temporal[:, -1]).reshape(batch_size, 4, embed_dim)
-    print('融合后的提示', list(fused.shape))
-    print('预测位置嵌入', list(position.shape))
-    print('目标位置嵌入', list(target.shape))
-    assert position.shape == target.shape
-    loss = nn.functional.mse_loss(position, target)
-    print('位置预测 MSE', loss.item())
