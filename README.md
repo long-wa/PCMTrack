@@ -1,3 +1,15 @@
+# 🚀 PCMTrack
+
+**Implementation of PCMTrack** — a trajectory-aware visual object tracking framework that integrates RGB appearance and historical motion cues through global–local prompt learning.
+
+## 🌟 OverviewI
+
+PCMTrack explores historical trajectories as an implicit auxiliary modality to complement visual appearance information for robust visual object tracking.
+
+## 📢 Code Availability
+
+⭐ If you find our work useful, please consider starring this repository!
+
 # PCMTrack
 
 PCMTrack builds on OSTrack. The figures below illustrate PCMTrack. The original paper and benchmark results refer to OSTrack.
