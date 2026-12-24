@@ -89,46 +89,6 @@ class Attention(nn.Module):
 
         return x
 
-    # 第一版，在不同的Encoder Layer 下采样层里利用了权重乘以 K V
-    # def forward_prompt_(self, x, k_p, v_p, area_weight, len_search):  # k_p (2,12,5,64)   area_weight(2,576)
-    #     B, N, C = x.shape
-    #     qkv = self.qkv(x).reshape(B, N, 3, C).permute(2, 0, 3, 1,)  # (3,2,768,720)
-    #     q, k, v = qkv[0], qkv[1], qkv[2]  # (2,768,720)
-    #     area_weight = area_weight.unsqueeze(1)  # (2,1,576)
-    #
-    #     # # 下面代码报错， 说是原地操作修改了，不能回传梯度
-    #     # k[:, :, -len_search:] = k[:, :, -len_search:] * area_weight
-    #     # v[:, :, -len_search:] = v[:, :, -len_search:] * area_weight
-    #
-    #     k = torch.cat([
-    #         k[:, :, : -len_search],  # 保留前面的部分
-    #         k[:, :, -len_search:] * area_weight  # 替换后面的部分（新计算）
-    #     ], dim=2)
-    #
-    #     v = torch.cat([v[:, :, : -len_search], v[:, :, -len_search:] * area_weight], dim=2)
-    #
-    #     q = q.reshape(B, self.num_heads, C // self.num_heads, N).permute(0, 1, 3, 2)  # (2,12,720,64)
-    #     k = k.reshape(B, self.num_heads, C // self.num_heads, N).permute(0, 1, 3, 2)
-    #     v = v.reshape(B, self.num_heads, C // self.num_heads, N).permute(0, 1, 3, 2)  # (2,12,720,64)
-    #     k = torch.cat((k_p, k), dim=2)  # (2,12,725,64)
-    #     v = torch.cat((v_p, v), dim=2)  # (2,12,725,64)
-    #
-    #     attn = (q @ k.transpose(-2, -1)) * self.scale  # (2,12,720,725)
-    #     attn = attn.softmax(dim=-1)  # (2,12,720,725)
-    #     attn = self.attn_drop(attn)  # (2,12,720,725)
-    #
-    #     x = (attn @ v).transpose(1, 2).reshape(B, N, C)  # (2,720,768)
-    #     x = self.proj(x)
-    #     x = self.proj_drop(x)  # (2,720,768)
-    #     # kx = k[:, -len_search:, :]  # (2,576,720)
-    #     # vx = v[:, -len_search:, :]  # (2,576,720)
-    #     #
-    #     # area_weight = area_weight.unsqueeze(-1)
-    #     # kx = kx * area_weight
-    #     # vx = vx * area_weight
-    #     # print('ok')
-    #
-    #     return x
 
 
 class Block(nn.Module):
