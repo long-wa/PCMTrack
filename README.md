@@ -32,14 +32,3 @@ PCMTrack is built upon [OSTrack](https://github.com/botaoye/OSTrack). For enviro
 
 We sincerely thank the authors of OSTrack for their excellent work and publicly available implementation, which provides a valuable foundation for our research.
 
-## Citation
-If our work is useful for your research, please consider citing:
-
-```Bibtex
-@inproceedings{ye2022ostrack,
-  title={Joint Feature Learning and Relation Modeling for Tracking: A One-Stream Framework},
-  author={Ye, Botao and Chang, Hong and Ma, Bingpeng and Shan, Shiguang and Chen, Xilin},
-  booktitle={ECCV},
-  year={2022}
-}
-```
